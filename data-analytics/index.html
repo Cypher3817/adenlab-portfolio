@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AdenLab | Data Pipeline</title>
+    <title>AdenLab | Origin Telemetry Pipeline</title>
     <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
@@ -38,7 +38,7 @@
                 <li><a href="/system-manager">Sys Monitor</a></li>
                 <li><a href="/data-analytics" class="active">Data Pipeline</a></li>
                 <li><a href="/ml-classifier">ML Model</a></li>
-                <li><a href="/assistant" class="btn-highlight">AI Agent</a></li>
+                <li><a href="/assistant" class="btn-highlight">Origin AI</a></li>
             </ul>
         </nav>
     </header>
@@ -46,29 +46,33 @@
     <main class="workspace-wrapper" style="grid-template-columns: 1fr; max-width: 900px;">
         <section class="panel" style="min-height: 600px;">
             <div class="panel-header">
-                <h2>IoT_Analytics_Pipeline // Milestone 4 (Architecture Spec)</h2>
-                <span class="badge badge-future">FUTURE FEATURE</span>
+                <h2>Origin_Core_Telemetry // Milestone 4 (Active Sprint)</h2>
+                <span class="badge badge-early">CORE NEXT UP</span>
             </div>
 
             <div style="padding: 2rem;">
-                <h3 style="color: var(--text-primary); margin-bottom: 1rem; font-size: 1.3rem;">Automated Data-Cleansing & Metrics Engine</h3>
+                <h3 style="color: var(--text-primary); margin-bottom: 1rem; font-size: 1.3rem;">Core Telemetry &amp; Analytics Engine (<code>core/telemetry.py</code>)</h3>
                 <p style="color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.7;">
-                    The upcoming analytics pipeline is designed to ingest raw, unstructured JSON telemetry logs mounted from your TrueNAS storage share (`/mnt/ai-storage/`), processing historical device states and power metrics.
+                    Living inside <strong>Origin Core</strong> (<code>core/telemetry.py</code>), this pipeline ingests JSON telemetry logs from the TrueNAS storage share (<code>/mnt/ai-storage/</code>) and Home Assistant / Proxmox sources to crunch device states, power metrics, and routine signals without bloating the baseline assistant with heavy expansion add-ons.
                 </p>
 
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
                     <div style="background: var(--bg-primary); border: 1px solid var(--border-subtle); padding: 1.25rem; border-radius: 6px;">
-                        <h4 style="color: var(--accent); margin-bottom: 0.5rem; font-family: monospace;">// Planned Stack</h4>
-                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Python runtime utilizing <strong>Pandas</strong> and <strong>NumPy</strong> for high-performance data vectorization and anomaly detection.</p>
+                        <h4 style="color: var(--accent); margin-bottom: 0.5rem; font-family: monospace;">// Core Data Stack</h4>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6;">
+                            Python 3.13 runtime using <strong>Pandas</strong> and <strong>NumPy</strong> to normalize raw telemetry streams, compute rolling power and environment metrics, and feed FastAPI endpoints cleanly.
+                        </p>
                     </div>
                     <div style="background: var(--bg-primary); border: 1px solid var(--border-subtle); padding: 1.25rem; border-radius: 6px;">
-                        <h4 style="color: var(--accent); margin-bottom: 0.5rem; font-family: monospace;">// Target Output</h4>
-                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Automated aggregation of room power consumption trends, active habit tracking, and structured reporting tables.</p>
+                        <h4 style="color: var(--accent); margin-bottom: 0.5rem; font-family: monospace;">// Core Outputs &amp; Boundaries</h4>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6;">
+                            Produces room power summaries, routine/habit telemetry signals, and structured reporting tables for AdenLab—while <code>stl_nas_indexer</code>, <code>cad_studio</code>, and <code>lab_automation</code> stay in separate Expansion Modules.
+                        </p>
                     </div>
                 </div>
 
                 <div class="system-message">
-                    Status: Architecture specified. Awaiting completion of Phase 2 ingestion scripts before activating live Pandas processing loops.
+                    Status: Milestone 4 active. Building <code>core/telemetry.py</code> alongside Origin's <code>contracts.py</code> module boundary before layering optional Expansion Modules.
                 </div>
             </div>
         </section>

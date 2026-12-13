@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AdenLab | System Manager</title>
+    <title>AdenLab | Origin System Manager</title>
     <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
@@ -38,7 +38,7 @@
                 <li><a href="/system-manager" class="active">Sys Monitor</a></li>
                 <li><a href="/data-analytics">Data Pipeline</a></li>
                 <li><a href="/ml-classifier">ML Model</a></li>
-                <li><a href="/assistant" class="btn-highlight">AI Agent</a></li>
+                <li><a href="/assistant" class="btn-highlight">Origin AI</a></li>
             </ul>
         </nav>
     </header>
@@ -47,18 +47,18 @@
         <!-- Left Panel: Cluster Nodes & Infrastructure Health -->
         <section class="panel iot-panel">
             <div class="panel-header">
-                <h2>Infrastructure_Nodes // Milestone 3</h2>
+                <h2>Origin_Core_Nodes // Milestone 3–6</h2>
                 <span class="badge badge-complete">DEPLOYED</span>
             </div>
             <div class="iot-grid-container">
                 <!-- Node 1: Proxmox FastAPI Orchestrator -->
                 <div class="iot-card">
                     <div class="card-meta">
-                        <span class="device-type">Proxmox LXC 100</span>
+                        <span class="device-type">Origin Core LXC</span>
                         <span class="device-status status-on">ONLINE</span>
                     </div>
-                    <h3>FastAPI Backend</h3>
-                    <p class="telemetry">Runtime: Python 3.13 // systemd active</p>
+                    <h3>FastAPI Core Host</h3>
+                    <p class="telemetry">Runtime: Python 3.13 // contracts.py loader</p>
                 </div>
 
                 <!-- Node 2: TrueNAS Storage Share -->
@@ -67,7 +67,7 @@
                         <span class="device-type">TrueNAS SMB</span>
                         <span class="device-status status-on">MOUNTED</span>
                     </div>
-                    <h3>Audit Log Storage</h3>
+                    <h3>Telemetry &amp; Audit Share</h3>
                     <p class="telemetry">Mount: /mnt/ai-storage/ (192.168.1.131)</p>
                 </div>
 
@@ -81,14 +81,14 @@
                     <p class="telemetry">Scraper: uv runtime // JSON append</p>
                 </div>
 
-                <!-- Node 4: Windows Inference Node -->
+                <!-- Node 4: GPU Inference Host -->
                 <div class="iot-card">
                     <div class="card-meta">
-                        <span class="device-type">Compute Node</span>
-                        <span class="device-status status-on">STANDBY</span>
+                        <span class="device-type">CUDA Inference</span>
+                        <span class="device-status status-on">ACTIVE</span>
                     </div>
-                    <h3>Ollama LLM Host</h3>
-                    <p class="telemetry">Endpoint: 192.168.1.50:11434</p>
+                    <h3>llama.cpp / Qwen3-4B</h3>
+                    <p class="telemetry">GPU pass-through // 6144 ctx, np=1</p>
                 </div>
             </div>
         </section>
@@ -96,15 +96,15 @@
         <!-- Right Panel: Persistent NAS Audit Log Viewer -->
         <section class="panel chat-panel">
             <div class="panel-header">
-                <h2>NAS_Audit_Stream // assistant_activity.log</h2>
+                <h2>Origin_Audit_Stream // origin_activity.log</h2>
                 <span class="status-indicator-dot online"></span>
             </div>
             <div class="chat-log-container">
-                <div class="system-message" style="margin-bottom: 1rem;">[SYSTEM] Mounted CIFS share //192.168.1.131/ai-storage with mapped lxc.idmap UID/GID permissions.</div>
-                <div style="color: var(--text-secondary); margin-bottom: 0.75rem;">2026-11-12 17:30:04 | INFO | FastAPI /health check passed (200 OK)</div>
+                <div class="system-message" style="margin-bottom: 1rem;">[CORE] Mounted CIFS share //192.168.1.131/ai-storage with mapped lxc.idmap UID/GID permissions. Expansion modules (stl_nas_indexer, cad_studio, local_rag, lab_automation) remain decoupled from core.</div>
+                <div style="color: var(--text-secondary); margin-bottom: 0.75rem;">2026-11-12 17:30:04 | INFO | Origin Core FastAPI /health check passed (200 OK)</div>
                 <div style="color: var(--text-secondary); margin-bottom: 0.75rem;">2026-11-12 17:35:12 | INFO | Home Assistant state snapshot appended to NAS log</div>
-                <div style="color: var(--text-secondary); margin-bottom: 0.75rem;">2026-11-12 17:42:50 | INFO | Verified remote Ollama heartbeat at 192.168.1.50:11434</div>
-                <div style="color: var(--accent);">2026-11-12 17:48:00 | READY | Telemetry pipeline awaiting Phase 2 analytics ingestion...</div>
+                <div style="color: var(--text-secondary); margin-bottom: 0.75rem;">2026-11-12 17:42:50 | INFO | Verified CUDA llama-server (Qwen3-4B-Instruct) heartbeat</div>
+                <div style="color: var(--accent);">2026-11-12 17:48:00 | READY | Milestone 4 core/telemetry.py pipeline staged for activation...</div>
             </div>
         </section>
     </main>

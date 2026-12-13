@@ -41,7 +41,7 @@
                 <li><a href="/system-manager">Sys Monitor</a></li>
                 <li><a href="/data-analytics">Data Pipeline</a></li>
                 <li><a href="/ml-classifier">ML Model</a></li>
-                <li><a href="/assistant" class="btn-highlight">AI Agent</a></li>
+                <li><a href="/assistant" class="btn-highlight">Origin AI</a></li>
             </ul>
         </nav>
     </header>
@@ -49,7 +49,7 @@
     <main>
         <section class="timeline-container">
             <h1>Master Development Timeline</h1>
-            <p class="subtitle">Tracking the engineering progression and feature milestones of the AdenLab Home AI Assistant framework.</p>
+            <p class="subtitle">Tracking the engineering progression and modular architecture of <strong>Origin</strong> across the AdenLab platform.</p>
 
             <div class="timeline-axis">
                 <!-- Milestone Card 0 -->
@@ -76,7 +76,7 @@
                         <span class="date">October 2026</span>
                     </div>
                     <h2>Milestone 1: The Design Workspace Interface</h2>
-                    <p>Constructing a comprehensive, modern visual front-end dashboard canvas for the home assistant engine.</p>
+                    <p>Constructing a comprehensive, modern visual front-end dashboard canvas for the assistant engine.</p>
                     <ul>
                         <li>Write semantic HTML5 layout panes to split chat zones from hardware grids.</li>
                         <li>Code responsive CSS Flexbox and Grid cards to represent smart devices.</li>
@@ -115,14 +115,14 @@
                 <!-- Milestone Card 4: The IoT Analytics Data Cruncher -->
                 <div class="timeline-card future">
                     <div class="card-header">
-                        <span class="badge badge-future">FUTURE FEATURE</span>
+                        <span class="badge badge-future">CORE NEXT UP</span>
                         <span class="date">Target: Phase 2</span>
                     </div>
-                    <h2>Milestone 4: The IoT Analytics Data Cruncher</h2>
-                    <p>Constructing an automated data-cleansing pipeline to analyze network tracking history.</p>
+                    <h2>Milestone 4: Origin Core Telemetry Cruncher</h2>
+                    <p>Constructing Origin's <code>core/telemetry.py</code> data-cleansing pipeline and modular <code>contracts.py</code> loader inside the baseline home/lab assistant.</p>
                     <ul>
-                        <li>Leverage Pandas and NumPy to clean raw, unstructured text datasets mounted from network storage.</li>
-                        <li>Compute room power metrics and render dynamic analytics reporting tables straight onto a web route.</li>
+                        <li>Leverage Pandas and NumPy to clean raw telemetry and network tracking history from storage.</li>
+                        <li>Compute room power and lab metrics, surface reporting tables on a web route, and establish clean module boundaries so optional add-ons stay out of core.</li>
                     </ul>
                 </div>
 
@@ -133,7 +133,7 @@
                         <span class="date">Target: Phase 3</span>
                     </div>
                     <h2>Milestone 5: The Edge Intent Classification Pipeline</h2>
-                    <p>Training and deploying your first core localized Machine Learning model completely from scratch.</p>
+                    <p>Training and deploying core localized Machine Learning routing completely from scratch.</p>
                     <ul>
                         <li>Convert text inputs into mathematical token blocks using Scikit-Learn feature vectorizers.</li>
                         <li>Train a Logistic Regression classification model to route text commands into distinct logical pathways.</li>
@@ -146,8 +146,8 @@
                         <span class="badge badge-early">EARLY DEPLOYMENT (INFRASTRUCTURE)</span>
                         <span class="date">November 2026</span>
                     </div>
-                    <h2>Milestone 6: The Autonomous Full-Stack AI Assistant Workspace</h2>
-                    <p>The flagship capstone assembly. Core GPU inference and backend routing deployed ahead of schedule while resolving hardware driver dependencies.</p>
+                    <h2>Milestone 6: Origin Full-Stack AI Runtime</h2>
+                    <p>The flagship backend and GPU inference runtime. Core GPU inference and backend routing deployed ahead of schedule while resolving hardware driver dependencies.</p>
                     <ul>
                         <li>Build a fast asynchronous FastAPI backend server web route (<code>ai-backend</code> LXC container) to link frontend views to local logic models.</li>
                         <li><strong>Completed Early (Driver/VRAM Resolution):</strong> Configured NVIDIA 580.196.07 GPU pass-through across the Proxmox hypervisor kernel to accelerate Qwen3-4B-Instruct via CUDA 13.0 on the GTX 960, tuning <code>llama-server</code> to a 6,144-token context (<code>-c 6144</code>) and single-slot execution (<code>-np 1</code>) for a stable 2,980 MiB VRAM footprint.</li>
@@ -163,15 +163,34 @@
                         <span class="badge badge-future">FUTURE FEATURE</span>
                         <span class="date">Target: Phase 5</span>
                     </div>
-                    <h2>Milestone 7: Autonomous Agentic Research & Voice Interface</h2>
+                    <h2>Milestone 7: Autonomous Agentic Research</h2>
                     <p class="milestone-desc">
-                        Expanding local assistant capabilities with autonomous "Teach-First" deep research loops, ETA estimations, and voice interaction.
+                        Expanding Origin's core research and teaching capabilities with structured search loops and architectural explanations.
                     </p>
                     <ul>
-                        <li><strong>ReAct Search & Tool-Use Pipeline:</strong> Implement autonomous search loops via self-hosted SearXNG for real-time knowledge gap resolution.</li>
+                        <li><strong>ReAct Search &amp; Tool-Use Pipeline:</strong> Implement autonomous search loops via self-hosted SearXNG for real-time knowledge gap resolution.</li>
                         <li><strong>Universal "Teach-First" Mentor Loop:</strong> Enforce FastAPI system prompts to generate architectural breakdowns before producing code artifacts.</li>
                         <li><strong>Research ETA Estimator:</strong> Dynamic metadata generation to calculate and display live countdown timers during background web research.</li>
-                        <li><strong>Wyoming Protocol Voice Stack:</strong> Integrate local openWakeWord, Faster-Whisper, and Piper using modular adapters.</li>
+                    </ul>
+                </div>
+
+                <!-- EXPANSION MILESTONE: Modular Add-Ons for Origin -->
+                <div class="timeline-card future">
+                    <div class="card-header">
+                        <span class="badge badge-future">MODULAR EXPANSION</span>
+                        <span class="date">Post-Core Add-Ons</span>
+                    </div>
+                    <h2>Expansion Milestone: Origin Plug-In Modules</h2>
+                    <p class="milestone-desc">
+                        Optional add-on modules plugged into Origin via <code>contracts.py</code> so the core assistant stays lean while supporting specialized 3D engineering, native clients, and multi-user installs.
+                    </p>
+                    <ul>
+                        <li><strong>NAS <code>.stl</code> &amp; POP 4 3D Scan Co-Pilot (<code>stl_nas_indexer</code>):</strong> Index NAS <code>.stl</code> files and Revopoint POP 4 scan exports (dimensions, bounding boxes, scan vs. print-ready tags, preview thumbnails) to combine existing parts, real-world scans, and web research when building or remixing new projects.</li>
+                        <li><strong>Parametric CAD Prototyping &amp; Iteration (<code>cad_studio</code>):</strong> Generate parametric CAD models (such as <code>build123d</code> exporting <code>.step</code>, <code>.stl</code>, and <code>.3mf</code>), walk through how each part is drawn to build CAD skills, and iterate through fit checks, printability polish, size variants, and listing-ready bundles.</li>
+                        <li><strong>Installable PC &amp; Mobile Companion Client:</strong> Native desktop and mobile apps connecting over LAN or VPN/Tailscale to Origin's FastAPI backend for quick non-browser access, shortcuts/tray invocation, and push alerts.</li>
+                        <li><strong>Voice &amp; Mobile Support:</strong> Hands-free voice interaction (such as Wyoming protocol local speech components) and mobile quick-capture/reminders on the go.</li>
+                        <li><strong>Automated Lab Actions (<code>lab_automation</code>):</strong> Controlled, rule- or prompt-driven actions across lab/infrastructure workflows beyond passive monitoring.</li>
+                        <li><strong>Local RAG (<code>local_rag</code>):</strong> Grounded retrieval across local notes, documentation, and project files.</li>
                     </ul>
                 </div>
 

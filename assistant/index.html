@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AdenLab | AI Agent Capstone</title>
+    <title>AdenLab | Origin Modular AI Workspace</title>
     <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
@@ -38,7 +38,7 @@
                 <li><a href="/system-manager">Sys Monitor</a></li>
                 <li><a href="/data-analytics">Data Pipeline</a></li>
                 <li><a href="/ml-classifier">ML Model</a></li>
-                <li><a href="/assistant" class="btn-highlight active">AI Agent</a></li>
+                <li><a href="/assistant" class="btn-highlight active">Origin AI</a></li>
             </ul>
         </nav>
     </header>
@@ -46,29 +46,45 @@
     <main class="workspace-wrapper" style="grid-template-columns: 1fr; max-width: 900px;">
         <section class="panel" style="min-height: 600px;">
             <div class="panel-header">
-                <h2>Autonomous_AI_Assistant // Milestone 6 (Capstone Architecture)</h2>
-                <span class="badge badge-future">FUTURE CAPSTONE</span>
+                <h2>Origin_Modular_AI // Core + Plug-In Workspace</h2>
+                <span class="badge badge-early">CORE RUNTIME READY</span>
             </div>
 
             <div style="padding: 2rem;">
-                <h3 style="color: var(--text-primary); margin-bottom: 1rem; font-size: 1.3rem;">Full-Stack Autonomous Home Intelligence Workspace</h3>
+                <h3 style="color: var(--text-primary); margin-bottom: 1rem; font-size: 1.3rem;">Modular Home, Lab &amp; Engineering AI Co-Pilot</h3>
                 <p style="color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.7;">
-                    The flagship capstone assembly. Orchestrating frontend JS views, hardware IoT networks, and local accelerated open-source intelligence models into a unified autonomous assistant framework.
+                    <strong>Origin</strong> is structured around a lean, always-installed <strong>Core</strong> home and lab assistant paired with optional plug-in <strong>Expansion Modules</strong> loaded dynamically via <code>contracts.py</code>—keeping baseline deployments fast while supporting specialized 3D CAD, native client, and multi-user workflows.
                 </p>
 
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem;">
                     <div style="background: var(--bg-primary); border: 1px solid var(--border-subtle); padding: 1.25rem; border-radius: 6px;">
-                        <h4 style="color: var(--accent); margin-bottom: 0.5rem; font-family: monospace;">// Hardware Acceleration</h4>
-                        <p style="color: var(--text-secondary); font-size: 0.9rem;">NVIDIA GPU pass-through across the Proxmox hypervisor kernel powering remote Ollama inference nodes via CUDA.</p>
+                        <h4 style="color: var(--accent); margin-bottom: 0.5rem; font-family: monospace;">// Origin Core (Always Installed)</h4>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6;">
+                            FastAPI host, Proxmox &amp; Home Assistant telemetry crunching (Milestone 4), autonomous web research, flat task reminders, and GPU-accelerated local inference (<code>llama.cpp</code> / CUDA / Qwen3-4B).
+                        </p>
                     </div>
                     <div style="background: var(--bg-primary); border: 1px solid var(--border-subtle); padding: 1.25rem; border-radius: 6px;">
-                        <h4 style="color: var(--accent); margin-bottom: 0.5rem; font-family: monospace;">// Autonomous Cron Loops</h4>
-                        <p style="color: var(--text-secondary); font-size: 0.9rem;">APScheduler background workers paired with smart plug telemetry to proactively manage household routines.</p>
+                        <h4 style="color: var(--accent); margin-bottom: 0.5rem; font-family: monospace;">// 3D Scan &amp; CAD Studio Modules</h4>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6;">
+                            Optional <code>stl_nas_indexer</code> and <code>cad_studio</code> add-ons: indexes NAS <code>.stl</code> libraries and Revopoint POP 4 scans, generates parametric <code>build123d</code> prototypes, teaches feature-tree steps, and supports product iteration.
+                        </p>
+                    </div>
+                    <div style="background: var(--bg-primary); border: 1px solid var(--border-subtle); padding: 1.25rem; border-radius: 6px;">
+                        <h4 style="color: var(--accent); margin-bottom: 0.5rem; font-family: monospace;">// Companion Client &amp; Voice</h4>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6;">
+                            Installable PC and mobile companion apps communicating with Origin's FastAPI routes over LAN or VPN/Tailscale for quick non-browser access, push alerts, and voice interaction.
+                        </p>
+                    </div>
+                    <div style="background: var(--bg-primary); border: 1px solid var(--border-subtle); padding: 1.25rem; border-radius: 6px;">
+                        <h4 style="color: var(--accent); margin-bottom: 0.5rem; font-family: monospace;">// Lab Automation &amp; Local RAG</h4>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6;">
+                            Pluggable <code>lab_automation</code> actions and <code>local_rag</code> retrieval over project docs and notes—while keeping separate network setups and local vision-based game automation isolated outside Origin.
+                        </p>
                     </div>
                 </div>
 
                 <div class="system-message">
-                    Status: Master blueprint ready. Final capstone assembly will activate upon completion of Milestone 4 and 5 data pipelines.
+                    Status: Core GPU inference runtime deployed. Next up: wiring Milestone 4 (<code>core/telemetry.py</code>) and Milestone 5 intent routing before activating Expansion Modules.
                 </div>
             </div>
         </section>

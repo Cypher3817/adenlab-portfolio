@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AdenLab | ML Classifier</title>
+    <title>AdenLab | Origin Intent Classifier</title>
     <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
@@ -38,7 +38,7 @@
                 <li><a href="/system-manager">Sys Monitor</a></li>
                 <li><a href="/data-analytics">Data Pipeline</a></li>
                 <li><a href="/ml-classifier" class="active">ML Model</a></li>
-                <li><a href="/assistant" class="btn-highlight">AI Agent</a></li>
+                <li><a href="/assistant" class="btn-highlight">Origin AI</a></li>
             </ul>
         </nav>
     </header>
@@ -46,29 +46,33 @@
     <main class="workspace-wrapper" style="grid-template-columns: 1fr; max-width: 900px;">
         <section class="panel" style="min-height: 600px;">
             <div class="panel-header">
-                <h2>Edge_Intent_Classifier // Milestone 5 (Architecture Spec)</h2>
+                <h2>Origin_Intent_Classifier // Milestone 5 (Core + Module Routing)</h2>
                 <span class="badge badge-future">FUTURE FEATURE</span>
             </div>
 
             <div style="padding: 2rem;">
-                <h3 style="color: var(--text-primary); margin-bottom: 1rem; font-size: 1.3rem;">Localized Machine Learning Routing Pipeline</h3>
+                <h3 style="color: var(--text-primary); margin-bottom: 1rem; font-size: 1.3rem;">Core &amp; Plug-In Intent Routing Pipeline</h3>
                 <p style="color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.7;">
-                    The edge classifier architecture converts raw natural language commands into mathematical token blocks, training a lightweight regression model to route inputs locally before querying heavier LLM endpoints.
+                    Operating inside <strong>Origin Core</strong>, the edge intent classifier transforms incoming requests into numerical feature vectors and dispatches them cleanly—keeping fast home/lab commands in core while routing specialized requests only to active modules registered via <code>contracts.py</code> before invoking heavier GPU inference.
                 </p>
 
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
                     <div style="background: var(--bg-primary); border: 1px solid var(--border-subtle); padding: 1.25rem; border-radius: 6px;">
                         <h4 style="color: var(--accent); margin-bottom: 0.5rem; font-family: monospace;">// Vectorization Engine</h4>
-                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Using <strong>Scikit-Learn</strong> feature vectorizers to map command strings into structured numerical matrices.</p>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6;">
+                            Using <strong>Scikit-Learn</strong> TF-IDF and token feature vectorizers to map natural language prompts into lightweight numerical matrices with minimal latency.
+                        </p>
                     </div>
                     <div style="background: var(--bg-primary); border: 1px solid var(--border-subtle); padding: 1.25rem; border-radius: 6px;">
-                        <h4 style="color: var(--accent); margin-bottom: 0.5rem; font-family: monospace;">// Logical Routing</h4>
-                        <p style="color: var(--text-secondary); font-size: 0.9rem;">Logistic Regression classification models to dispatch intents directly to smart home automation scripts.</p>
+                        <h4 style="color: var(--accent); margin-bottom: 0.5rem; font-family: monospace;">// Core vs. Module Dispatch</h4>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6;">
+                            Logistic Regression classification routes baseline tasks (telemetry, research, flat reminders) to Origin Core and dispatches 3D scan/CAD or RAG queries only when those add-on modules are installed.
+                        </p>
                     </div>
                 </div>
 
                 <div class="system-message">
-                    Status: Architecture specified. Awaiting Phase 3 training corpus collection from local household telemetry logs.
+                    Status: Architecture specified. Awaiting Milestone 4 (<code>core/telemetry.py</code>) completion and command corpus assembly before training the classifier.
                 </div>
             </div>
         </section>

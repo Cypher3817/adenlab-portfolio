@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AdenLab | JS Chat Engine</title>
+    <title>AdenLab | Origin JS Client Engine</title>
     <link rel="stylesheet" href="../styles.css" />
 </head>
 <body>
@@ -38,7 +38,7 @@
                 <li><a href="/system-manager">Sys Monitor</a></li>
                 <li><a href="/data-analytics">Data Pipeline</a></li>
                 <li><a href="/ml-classifier">ML Model</a></li>
-                <li><a href="/assistant" class="btn-highlight">AI Agent</a></li>
+                <li><a href="/assistant" class="btn-highlight">Origin AI</a></li>
             </ul>
         </nav>
     </header>
@@ -47,16 +47,16 @@
         <!-- Single-Column Active Chat Engine Panel -->
         <section class="panel chat-panel" style="height: 650px;">
             <div class="panel-header">
-                <h2>JS_Client_Engine // Milestone 2</h2>
+                <h2>Origin_JS_Engine // Core + Module Client (Milestone 2)</h2>
                 <span class="status-indicator-dot online"></span>
             </div>
 
             <div class="chat-log-container" id="chatLog">
-                <div class="system-message">System: Vanilla JS ES6 state engine initialized. Connected to local mock socket stream. Type a command to test asynchronous telemetry fetch loops...</div>
+                <div class="system-message">System: Origin vanilla JS ES6 state engine initialized. Core active (telemetry, web research, tasks); Expansion modules (stl_nas_indexer, cad_studio, local_rag, lab_automation) modeled as optional add-ons. Type a command to test the async loop...</div>
             </div>
 
             <form class="chat-input-bar" id="chatForm">
-                <input type="text" id="userInput" placeholder="Test a command (e.g., status, lights on, telemetry)..." autocomplete="off">
+                <input type="text" id="userInput" placeholder="Test a command (e.g., telemetry, research, stl search, cad prototype)..." autocomplete="off">
                 <button type="submit" id="sendBtn" style="cursor: pointer;">Send</button>
             </form>
         </section>
@@ -64,44 +64,68 @@
 
     <!-- Milestone 2 Vanilla JS State Engine Script -->
     <script>
-                        const chatForm = document.getElementById('chatForm');
-                        const userInput = document.getElementById('userInput');
-                        const chatLog = document.getElementById('chatLog');
+                const chatForm = document.getElementById('chatForm');
+                const userInput = document.getElementById('userInput');
+                const chatLog = document.getElementById('chatLog');
 
-                        chatForm.addEventListener('submit', async (e) => {
-                            e.preventDefault();
-                            const text = userInput.value.trim();
-                            if (!text) return;
+                const ORIGIN_MODULES = {
+                    core: ['telemetry', 'web_research', 'tasks'],
+                    expansion: ['stl_nas_indexer', 'cad_studio', 'local_rag', 'lab_automation', 'companion_bridge']
+                };
 
-                            // 1. Append user message bubble
-                            const userMsg = document.createElement('div');
-                            userMsg.style.cssText = "margin: 0.75rem 0; text-align: right; color: var(--text-primary); font-family: monospace;";
-                            userMsg.innerHTML = `<span style="background: rgba(255,255,255,0.05); padding: 0.5rem 1rem; border-radius: 4px; display: inline-block;">&gt; ${escapeHtml(text)}</span>`;
-                            chatLog.appendChild(userMsg);
+                function resolveMockRoute(rawText) {
+                    const q = rawText.toLowerCase();
+                    if (q.includes('stl') || q.includes('scan') || q.includes('pop 4')) {
+                        return 'expansion:stl_nas_indexer (optional NAS .stl & POP 4 scan catalog)';
+                    }
+                    if (q.includes('cad') || q.includes('build123d') || q.includes('prototype')) {
+                        return 'expansion:cad_studio (optional parametric CAD & walkthrough module)';
+                    }
+                    if (q.includes('rag') || q.includes('notes') || q.includes('docs')) {
+                        return 'expansion:local_rag (optional local document retrieval module)';
+                    }
+                    if (q.includes('lab') || q.includes('action') || q.includes('container')) {
+                        return 'expansion:lab_automation (optional controlled lab action module)';
+                    }
+                    return 'core:home_lab_assistant (baseline telemetry, research & flat tasks)';
+                }
 
-                            userInput.value = '';
-                            chatLog.scrollTop = chatLog.scrollHeight;
+                chatForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const text = userInput.value.trim();
+                    if (!text) return;
 
-                            // 2. Simulate async fetch network latency & response
-                            const typingMsg = document.createElement('div');
-                            typingMsg.style.cssText = "margin: 0.75rem 0; color: var(--text-secondary); font-family: monospace; font-style: italic;";
-                            typingMsg.textContent = "System: Processing asynchronous packet loop...";
-                            chatLog.appendChild(typingMsg);
-                            chatLog.scrollTop = chatLog.scrollHeight;
+                    // 1. Append user message bubble
+                    const userMsg = document.createElement('div');
+                    userMsg.style.cssText = "margin: 0.75rem 0; text-align: right; color: var(--text-primary); font-family: monospace;";
+                    userMsg.innerHTML = `<span style="background: rgba(255,255,255,0.05); padding: 0.5rem 1rem; border-radius: 4px; display: inline-block;">&gt; ${escapeHtml(text)}</span>`;
+                    chatLog.appendChild(userMsg);
 
-                            setTimeout(() => {
-                                typingMsg.remove();
-                                const systemReply = document.createElement('div');
-                                systemReply.style.cssText = "margin: 0.75rem 0; color: var(--accent); font-family: monospace; background: rgba(2, 195, 154, 0.05); padding: 0.75rem 1rem; border-radius: 4px; border-left: 3px solid var(--accent);";
-                                systemReply.innerHTML = `<strong>Response:</strong> Executed intent match for &quot;${escapeHtml(text)}&quot;. Status code 200 OK (Local Mock Stream).`;
-                                chatLog.appendChild(systemReply);
-                                chatLog.scrollTop = chatLog.scrollHeight;
-                            }, 800);
-                        });
+                    userInput.value = '';
+                    chatLog.scrollTop = chatLog.scrollHeight;
 
-                        function escapeHtml(str) {
-                            return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-                        }
+                    // 2. Simulate async fetch network latency & response
+                    const typingMsg = document.createElement('div');
+                    typingMsg.style.cssText = "margin: 0.75rem 0; color: var(--text-secondary); font-family: monospace; font-style: italic;";
+                    typingMsg.textContent = "System: Routing command across Origin core/module contract...";
+                    chatLog.appendChild(typingMsg);
+                    chatLog.scrollTop = chatLog.scrollHeight;
+
+                    const routeTarget = resolveMockRoute(text);
+
+                    setTimeout(() => {
+                        typingMsg.remove();
+                        const systemReply = document.createElement('div');
+                        systemReply.style.cssText = "margin: 0.75rem 0; color: var(--accent); font-family: monospace; background: rgba(2, 195, 154, 0.05); padding: 0.75rem 1rem; border-radius: 4px; border-left: 3px solid var(--accent);";
+                        systemReply.innerHTML = `<strong>Response:</strong> Matched &quot;${escapeHtml(text)}&quot; &rarr; <code>${escapeHtml(routeTarget)}</code>. Status 200 OK (Local Mock Stream).`;
+                        chatLog.appendChild(systemReply);
+                        chatLog.scrollTop = chatLog.scrollHeight;
+                    }, 800);
+                });
+
+                function escapeHtml(str) {
+                    return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+                }
     </script>
 
     <!-- JavaScript must be inside script tags and before closing body -->
